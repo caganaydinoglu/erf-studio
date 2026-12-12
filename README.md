@@ -5,6 +5,8 @@
 **CGN — data-centre waste-heat recovery and EU energy KPI feasibility studio.**
 Built and maintained by **Çağan Aydınoğlu**.
 
+**[Live demo](https://caganaydinoglu.github.io/erf-studio/)**
+
 ERF-Studio is a zero-backend engineering web application. It evaluates whether
 waste heat from a data centre can be upgraded with heat pumps and sold into a
 district-heating network, and it previews the EU energy KPIs required for
