@@ -6,6 +6,7 @@ import InfoTip from './components/InfoTip';
 import EnergyFlow from './components/EnergyFlow';
 import BrandMark from './components/BrandMark';
 import Verdict from './components/Verdict';
+import HeatPumpVisual from './components/HeatPumpVisual';
 import {
   CashFlowChart,
   MonthlyChart,
@@ -1270,6 +1271,12 @@ export default function App() {
                         </p>
                       </div>
                     </div>
+
+                    <HeatPumpVisual
+                      heatPump={result.heatPump}
+                      approachTempK={input.heatPump.approachTempK}
+                      secondLawEfficiency={input.heatPump.secondLawEfficiency}
+                    />
                   </section>
                 </div>
 
@@ -1607,7 +1614,7 @@ export default function App() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-6 sm:px-6">
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
             <BrandMark theme={theme} size={22} />
             <span className="text-[14px] font-bold text-ink">CGN</span>
             <span className="text-[12px] text-muted">·</span>

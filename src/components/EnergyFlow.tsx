@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import InfoTip from './InfoTip';
 import type { ScenarioResult } from '../lib/thermo';
 
@@ -91,6 +91,9 @@ function Node({
  * First-Law balance used by the KPI cards.
  */
 export default function EnergyFlow({ result }: EnergyFlowProps) {
+  const [showSchematic, setShowSchematic] = useState(true);
+  const [hasHeroImage, setHasHeroImage] = useState(true);
+
   const itAverageKw = result.energy.itEnergyKwh / 8_760;
   const supplyKwh = result.offTake.annualSupplyKwh;
   const usedKwh = result.firstLaw.sourceHeatKwh;
@@ -105,6 +108,9 @@ export default function EnergyFlow({ result }: EnergyFlowProps) {
   const curtailedShare = share(curtailedKwh, supplyKwh);
   const upgradePotential = supplyKwh * result.offTake.heatMultiplier;
   const networkShare = share(deliveredKwh, upgradePotential);
+
+  const evapC = nf1.format(result.heatPump.tEvapK - 273.15);
+  const condC = nf1.format(result.heatPump.tCondK - 273.15);
 
   return (
     <section className="card rounded-2xl p-4 sm:p-5">
@@ -129,13 +135,222 @@ export default function EnergyFlow({ result }: EnergyFlowProps) {
             </p>
           ) : null}
         </div>
-        <span
-          data-print-hide
-          className="rounded-md border border-line px-2 py-1 text-[11px] font-medium text-muted"
-        >
-          Annual averages · live
-        </span>
+        <div data-print-hide className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowSchematic((s) => !s)}
+            className="rounded-md border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
+          >
+            {showSchematic ? 'Hide schematic' : 'Show schematic'}
+          </button>
+          <span className="rounded-md border border-line px-2 py-1 text-[11px] font-medium text-muted">
+            Annual averages · live
+          </span>
+        </div>
       </div>
+
+      {showSchematic ? (
+        <div
+          data-print-hide
+          className={`mt-4 grid gap-3 overflow-hidden rounded-xl border border-line bg-[#14161a] p-3 text-[#eceae4] ${
+            hasHeroImage ? 'lg:grid-cols-12' : ''
+          }`}
+        >
+          <div className={hasHeroImage ? 'lg:col-span-7' : ''}>
+            <svg
+              viewBox="0 0 720 190"
+              className="h-auto w-full select-none"
+              role="img"
+              aria-label="Animated thermodynamic waste-heat recovery pipeline"
+            >
+              <defs>
+                <pattern id="erf-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path
+                    d="M 20 0 L 0 0 0 20"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.045)"
+                    strokeWidth="1"
+                  />
+                </pattern>
+              </defs>
+              <rect width="720" height="190" rx="8" fill="url(#erf-grid)" />
+
+              {/* Track lines */}
+              <path
+                d="M 150 75 L 220 75"
+                fill="none"
+                stroke="rgba(111,211,166,0.22)"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 340 75 L 405 75"
+                fill="none"
+                stroke="rgba(240,113,79,0.22)"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 525 75 L 585 75"
+                fill="none"
+                stroke="rgba(240,113,79,0.28)"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+
+              {/* Curtailed cooling tower branch */}
+              {curtailedKwh > 0.5 ? (
+                <>
+                  <path
+                    d="M 280 112 L 280 148 L 405 148"
+                    fill="none"
+                    stroke="rgba(231,192,106,0.2)"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M 280 112 L 280 148 L 405 148"
+                    fill="none"
+                    stroke="#e7c06a"
+                    strokeWidth="2"
+                    strokeDasharray="6 12"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="flow-line"
+                  />
+                </>
+              ) : null}
+
+              {/* Animated flow pulses */}
+              <path
+                d="M 150 75 L 220 75"
+                fill="none"
+                stroke="#6fd3a6"
+                strokeWidth="2.4"
+                strokeDasharray="6 12"
+                strokeLinecap="round"
+                className="flow-line"
+              />
+              <path
+                d="M 340 75 L 405 75"
+                fill="none"
+                stroke={isDirect ? '#6fd3a6' : '#f0714f'}
+                strokeWidth="2.4"
+                strokeDasharray="6 12"
+                strokeLinecap="round"
+                className="flow-line"
+              />
+              <path
+                d="M 525 75 L 585 75"
+                fill="none"
+                stroke="#f0714f"
+                strokeWidth="2.8"
+                strokeDasharray="6 12"
+                strokeLinecap="round"
+                className="flow-line"
+              />
+
+              {/* Box 1: Data Centre IT */}
+              <g transform="translate(18, 36)">
+                <rect width="132" height="78" rx="8" fill="#1b1e24" stroke="#30353d" strokeWidth="1.2" />
+                <text x="12" y="20" fill="#a3a7ae" fontSize="9.5" fontWeight="600">
+                  DATA CENTRE IT
+                </text>
+                <text x="12" y="44" fill="#eceae4" fontSize="15" fontWeight="700">
+                  {nf0.format(itAverageKw)} kW
+                </text>
+                <text x="12" y="62" fill="#6fd3a6" fontSize="10">
+                  {mwh(result.energy.itEnergyKwh)}/yr
+                </text>
+              </g>
+
+              {/* Box 2: Captured Source Heat */}
+              <g transform="translate(220, 36)">
+                <rect width="120" height="78" rx="8" fill="#1b1e24" stroke="#30353d" strokeWidth="1.2" />
+                <text x="12" y="20" fill="#a3a7ae" fontSize="9.5" fontWeight="600">
+                  CAPTURED Q_in
+                </text>
+                <text x="12" y="44" fill="#6fd3a6" fontSize="15" fontWeight="700">
+                  {mwh(usedKwh)}
+                </text>
+                <text x="12" y="62" fill="#a3a7ae" fontSize="10">
+                  {nf0.format(capturedShare * 100)}% off-taken
+                </text>
+              </g>
+
+              {/* Box 3: Heat Pump / Direct Exchanger */}
+              <g transform="translate(405, 36)">
+                <rect
+                  width="120"
+                  height="78"
+                  rx="8"
+                  fill="#1b1e24"
+                  stroke={isDirect ? '#6fd3a6' : '#f0714f'}
+                  strokeOpacity="0.65"
+                  strokeWidth="1.2"
+                />
+                <text x="12" y="20" fill="#a3a7ae" fontSize="9.5" fontWeight="600">
+                  {isDirect ? 'DIRECT EXCHANGE' : 'HEAT PUMP'}
+                </text>
+                <text x="12" y="44" fill="#f0714f" fontSize="15" fontWeight="700">
+                  {isDirect ? 'Bypass' : `COP ${nf1.format(cop ?? 0)}`}
+                </text>
+                <text x="12" y="62" fill="#a3a7ae" fontSize="10">
+                  {evapC}→{condC} °C
+                </text>
+              </g>
+
+              {/* Box 4: District Heating */}
+              <g transform="translate(585, 36)">
+                <rect width="118" height="78" rx="8" fill="#1b1e24" stroke="#30353d" strokeWidth="1.2" />
+                <text x="12" y="20" fill="#a3a7ae" fontSize="9.5" fontWeight="600">
+                  DISTRICT HEAT
+                </text>
+                <text x="12" y="44" fill="#eceae4" fontSize="15" fontWeight="700">
+                  {mwh(deliveredKwh)}
+                </text>
+                <text x="12" y="62" fill="#f0714f" fontSize="10">
+                  Q_out delivered
+                </text>
+              </g>
+
+              {/* Cooling Tower / Curtailed label */}
+              {curtailedKwh > 0.5 ? (
+                <g transform="translate(405, 130)">
+                  <rect width="205" height="36" rx="6" fill="#22262d" stroke="#30353d" strokeWidth="1" />
+                  <text x="12" y="22" fill="#e7c06a" fontSize="10.5" fontWeight="600">
+                    Summer curtailed: {mwh(curtailedKwh)}
+                  </text>
+                </g>
+              ) : null}
+            </svg>
+          </div>
+
+          {hasHeroImage ? (
+            <figure className="relative flex flex-col justify-center overflow-hidden rounded-lg border border-[#30353d] bg-[#1b1e24] lg:col-span-5">
+              <img
+                src="/erf-architecture.jpg"
+                alt="Isometric view of a liquid-cooled data centre feeding a heat-pump plant, a district-heating network, a greenhouse and city buildings"
+                width={1440}
+                height={810}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/9] w-full object-cover"
+                onError={() => setHasHeroImage(false)}
+              />
+              <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 py-2">
+                <p className="text-[11px] font-medium text-[#eceae4]">
+                  Waste-heat recovery &amp; district-heating loop
+                </p>
+                <p className="text-[10px] text-[#a3a7ae]">
+                  Liquid-cooled IT racks → heat pump → urban &amp; greenhouse sink
+                </p>
+              </figcaption>
+            </figure>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3">
         <Node
@@ -164,8 +379,7 @@ export default function EnergyFlow({ result }: EnergyFlowProps) {
           }
         >
           <p className="mono mt-1 text-[11px] text-muted">
-            {nf1.format(result.heatPump.tEvapK - 273.15)} →{' '}
-            {nf1.format(result.heatPump.tCondK - 273.15)} °C evap/cond
+            {evapC} → {condC} °C evap/cond
           </p>
         </Node>
         <Node

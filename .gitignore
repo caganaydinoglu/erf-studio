@@ -6,3 +6,7 @@ dist-ssr
 .vite
 coverage
 *.tsbuildinfo
+
+# Raw Gemini source exports (optimised copies live in public/)
+image.jpeg
+image2.jpeg

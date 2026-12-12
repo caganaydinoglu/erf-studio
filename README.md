@@ -458,6 +458,8 @@ The badge at the top of this file reports the latest run on `main`.
 ```
 erf-studio/
 ├── public/
+│   ├── erf-architecture.jpg       # isometric site + district-heating illustration
+│   ├── erf-heatpump-detail.jpg    # heat-pump skid cutaway
 │   ├── example-monthly-profile.csv
 │   ├── transparent_black_logo.png # CA monogram for light theme
 │   ├── transparent_white_logo.png # CA monogram for dark theme
@@ -466,7 +468,8 @@ erf-studio/
 │   ├── components/
 │   │   ├── BrandMark.tsx          # theme-swapped CA monogram
 │   │   ├── Charts.tsx             # theme-aware monthly, sensitivity, cash-flow charts
-│   │   ├── EnergyFlow.tsx         # thermodynamic pipeline diagram
+│   │   ├── EnergyFlow.tsx         # thermodynamic pipeline diagram + site illustration
+│   │   ├── HeatPumpVisual.tsx     # live cycle SVG + equipment cutaway
 │   │   ├── InfoTip.tsx            # plain-English KPI explanations
 │   │   ├── KpiCard.tsx
 │   │   ├── RangeField.tsx
@@ -517,9 +520,19 @@ erf-studio/
 - **Charts.** Recharts grid, axis, tooltip and series colours are passed per
   theme from `Charts.tsx`, so every chart re-renders with the active palette.
 - **Energy flow.** `EnergyFlow.tsx` shows the pipeline IT load → captured waste
-  heat → heat pump → district heating, with the curtailed summer surplus as a
-  separate proportional bar. It updates live from the same `ScenarioResult` as
-  the KPI cards.
+  heat → heat pump → district heating as an animated SVG, with the curtailed
+  summer surplus as a separate proportional branch. An isometric illustration
+  (`erf-architecture.jpg`) sits beside it and can be hidden with the schematic
+  toggle. Everything updates live from the same `ScenarioResult` as the KPI
+  cards.
+- **Heat-pump visual.** `HeatPumpVisual.tsx` adds a live evaporator/condenser
+  cycle diagram driven by the current temperatures and mode, plus a cutaway of
+  the equipment skid (`erf-heatpump-detail.jpg`). In direct-exchange mode the
+  diagram switches to the bypass loop and the skid is hidden, because no
+  compressor is present.
+- **Illustrations.** Both raster illustrations are illustrations, not
+  photographs of a specific plant; they are excluded from the print summary and
+  degrade gracefully if the asset is missing.
 - **Explanations.** KPI cards and key terms carry an "i" control that opens a
   short plain-English explanation on hover, focus or click.
 - **Methodology.** The equation reference is collapsed by default in a
