@@ -1,0 +1,439 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ *
+ * Theme tokens
+ * Light = Engineering Paper, Dark = low-glare deep neutral.
+ * RGB channel variables allow Tailwind opacity modifiers such as
+ * bg-surface/70 while the plain variables stay handy in raw CSS.
+ * ------------------------------------------------------------------ */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-elevated: #fbfaf7;
+  --border: #ded9cd;
+  --text-primary: #171614;
+  --text-muted: #5f5b52;
+  --accent: #b8402a;
+  --accent-ink: #ffffff;
+  --positive: #1f7a55;
+  --warning: #8a5f0d;
+  --on-positive: #ffffff;
+  --on-warning: #ffffff;
+  --grid: #e8e3d8;
+  --track: #e9e5db;
+
+  --bg-rgb: 247 245 240;
+  --surface-rgb: 255 255 255;
+  --raised-rgb: 251 250 247;
+  --border-rgb: 222 217 205;
+  --text-rgb: 23 22 20;
+  --muted-rgb: 95 91 82;
+  --accent-rgb: 184 64 42;
+  --accent-ink-rgb: 255 255 255;
+  --positive-rgb: 31 122 85;
+  --warning-rgb: 138 95 13;
+
+  --chart-grid: #e4dfd4;
+  --chart-axis: #6b665c;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #ded9cd;
+  --chart-demand: #c8c2b5;
+  --chart-secondary: #3d74a6;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #14161a;
+  --surface: #1b1e24;
+  --surface-elevated: #22262d;
+  --border: #30353d;
+  --text-primary: #eceae4;
+  --text-muted: #a3a7ae;
+  --accent: #f0714f;
+  --accent-ink: #1c0e09;
+  --positive: #6fd3a6;
+  --warning: #e7c06a;
+  --on-positive: #06251a;
+  --on-warning: #2a1d05;
+  --grid: #2a2f37;
+  --track: #2c3138;
+
+  --bg-rgb: 20 22 26;
+  --surface-rgb: 27 30 36;
+  --raised-rgb: 34 38 45;
+  --border-rgb: 48 53 61;
+  --text-rgb: 236 234 228;
+  --muted-rgb: 163 167 174;
+  --accent-rgb: 240 113 79;
+  --accent-ink-rgb: 28 14 9;
+  --positive-rgb: 111 211 166;
+  --warning-rgb: 231 192 106;
+
+  --chart-grid: #2a2f37;
+  --chart-axis: #9ba1aa;
+  --chart-tooltip-bg: #22262d;
+  --chart-tooltip-border: #3a404a;
+  --chart-demand: #59606b;
+  --chart-secondary: #7fb4e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Screen default; the print stylesheet swaps this on. */
+.print-only {
+  display: none;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth theme change: colours only, so layout and hover geometry stay crisp. */
+body,
+header,
+main,
+footer,
+section,
+article,
+aside,
+div,
+button,
+input,
+span,
+p,
+h1,
+h2,
+h3,
+h4,
+dt,
+dd,
+li,
+a,
+svg {
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    fill 240ms ease,
+    stroke 240ms ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border-rgb));
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--muted-rgb) / 0.55);
+}
+
+@layer components {
+  .card {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.035), 0 14px 36px -26px rgb(0 0 0 / 0.25);
+  }
+
+  .card-quiet {
+    border: 1px solid var(--border);
+    background: var(--surface-elevated);
+  }
+
+  .label {
+    font-size: 12px;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Range inputs: theme-aware, comfortably grab-able. */
+input[type='range'].erf-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].erf-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--fill, 0%),
+    var(--track) var(--fill, 0%),
+    var(--track) 100%
+  );
+  transition: background 200ms ease;
+}
+
+input[type='range'].erf-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.12);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+input[type='range'].erf-range:hover::-webkit-slider-thumb,
+input[type='range'].erf-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px rgb(var(--accent-rgb) / 0.16);
+}
+
+input[type='range'].erf-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+input[type='range'].erf-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+input[type='range'].erf-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.12);
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--chart-axis);
+}
+
+.recharts-legend-item-text {
+  color: var(--text-muted) !important;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panel-in {
+  animation: panel-in 220ms ease-out both;
+}
+
+@keyframes flow-pulse {
+  from {
+    stroke-dashoffset: 18;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-line {
+  animation: flow-pulse 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Print / Save as PDF
+ * Turns the live dashboard into a clean engineering summary: light
+ * tokens, no interactive chrome, and page-break friendly cards.
+ * ------------------------------------------------------------------ */
+@media print {
+  :root,
+  :root[data-theme='dark'],
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-elevated: #f7f7f5;
+    --border: #cbc6bb;
+    --text-primary: #111111;
+    --text-muted: #46443f;
+    --accent: #a5361f;
+    --accent-ink: #ffffff;
+    --positive: #1b6647;
+    --warning: #74500a;
+    --grid: #e6e2d9;
+    --track: #e6e2d9;
+
+    /* Tailwind colours read the RGB channels, so they must be overridden too. */
+    --bg-rgb: 255 255 255;
+    --surface-rgb: 255 255 255;
+    --raised-rgb: 247 247 245;
+    --border-rgb: 203 198 187;
+    --text-rgb: 17 17 17;
+    --muted-rgb: 70 68 63;
+    --accent-rgb: 165 54 31;
+    --accent-ink-rgb: 255 255 255;
+    --positive-rgb: 27 102 71;
+    --warning-rgb: 116 80 10;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  [data-print-hide],
+  .recharts-tooltip-wrapper,
+  .recharts-legend-wrapper {
+    display: none !important;
+  }
+
+  header {
+    position: static !important;
+    border-bottom: 1px solid #cbc6bb !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+  }
+
+  main,
+  footer {
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  main {
+    padding-top: 6mm !important;
+    padding-bottom: 0 !important;
+  }
+
+  [data-print-layout] {
+    display: block !important;
+  }
+
+  .card,
+  section,
+  article {
+    box-shadow: none !important;
+    border-color: #cbc6bb !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+
+  .card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card * {
+    background-image: none !important;
+  }
+
+  section {
+    margin-top: 0 !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+
+  .print-chart {
+    height: 210px !important;
+  }
+
+  .print-chart--small {
+    height: 95px !important;
+  }
+
+  footer {
+    border-top: 1px solid #cbc6bb !important;
+    margin-top: 6mm;
+  }
+
+  @page {
+    margin: 14mm 14mm 16mm;
+  }
+}

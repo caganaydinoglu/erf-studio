@@ -1,0 +1,13 @@
+month,supply_kw,demand_kw
+Jan,1100,1800
+Feb,1080,1600
+Mar,1020,1300
+Apr,980,900
+May,960,500
+Jun,940,0
+Jul,930,0
+Aug,930,0
+Sep,960,300
+Oct,1000,850
+Nov,1050,1450
+Dec,1100,1800
