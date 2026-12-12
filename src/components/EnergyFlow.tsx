@@ -330,7 +330,7 @@ export default function EnergyFlow({ result }: EnergyFlowProps) {
           {hasHeroImage ? (
             <figure className="relative flex flex-col justify-center overflow-hidden rounded-lg border border-[#30353d] bg-[#1b1e24] lg:col-span-5">
               <img
-                src="/erf-architecture.jpg"
+                src={`${import.meta.env.BASE_URL}erf-architecture.jpg`}
                 alt="Isometric view of a liquid-cooled data centre feeding a heat-pump plant, a district-heating network, a greenhouse and city buildings"
                 width={1440}
                 height={810}

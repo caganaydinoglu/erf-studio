@@ -140,7 +140,7 @@ export default function HeatPumpVisual({
       {hasSkidImage && !isDirect ? (
         <figure className="relative overflow-hidden rounded-xl border border-line bg-[#14161a]">
           <img
-            src="/erf-heatpump-detail.jpg"
+            src={`${import.meta.env.BASE_URL}erf-heatpump-detail.jpg`}
             alt="Isometric cutaway of an industrial water-source heat-pump skid with plate heat exchangers, compressor and buffer vessel"
             width={1440}
             height={810}
