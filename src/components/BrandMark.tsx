@@ -23,7 +23,7 @@ export default function BrandMark({ theme, size = 26 }: BrandMarkProps) {
     >
       <img
         src={
-          theme === 'dark' ? '/transparent_white_logo.png' : '/transparent_black_logo.png'
+          `${import.meta.env.BASE_URL}${theme === 'dark' ? 'transparent_white_logo.png' : 'transparent_black_logo.png'}`
         }
         alt="CGN — Çağan Aydınoğlu"
         width={1024}
@@ -40,7 +40,7 @@ export default function BrandMark({ theme, size = 26 }: BrandMarkProps) {
       />
       {/* Always black ink on the white print sheet, regardless of screen theme. */}
       <img
-        src="/transparent_black_logo.png"
+        src={`${import.meta.env.BASE_URL}transparent_black_logo.png`}
         alt="CGN — Çağan Aydınoğlu"
         width={1024}
         height={1024}
