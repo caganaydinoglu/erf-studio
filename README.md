@@ -1,6 +1,9 @@
 # ERF-Studio
 
 [![CI](https://github.com/caganaydinoglu/erf-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/caganaydinoglu/erf-studio/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/live-demo-b8402a)](https://caganaydinoglu.github.io/erf-studio/)
+
+**[Open the live tool →](https://caganaydinoglu.github.io/erf-studio/)**
 
 **CGN — data-centre waste-heat recovery and EU energy KPI feasibility studio.**
 Built and maintained by **Çağan Aydınoğlu**.
@@ -436,6 +439,38 @@ Run with:
 ```bash
 npm test
 ```
+
+---
+
+## Discoverability (SEO and AI answers)
+
+The site ships a complete metadata layer so search engines and AI assistants can
+find and quote it accurately:
+
+- Descriptive `<title>`, meta description, Open Graph and Twitter card tags, and
+  a canonical URL, all built in `index.html`.
+- `JSON-LD` structured data: `WebSite`, `Person`, `SoftwareApplication` /
+  `WebApplication` (category *EngineeringApplication*) and a `FAQPage` with the
+  seven questions also shown in the UI.
+- `public/sitemap.xml` with image entries, and `public/robots.txt` that allows
+  crawling and names the major AI crawlers.
+- `public/llms.txt`, a concise machine-readable summary for LLM tools: what the
+  tool computes, the equations, the presets, the source links and the limits.
+- A visible FAQ section (`src/components/Faq.tsx`) so the FAQ structured data is
+  backed by real, user-readable content rather than markup alone.
+- A `<noscript>` summary for crawlers that do not execute JavaScript.
+
+### One-time activation steps (owner only)
+
+1. Verify `https://caganaydinoglu.github.io/erf-studio/` in
+   [Google Search Console](https://search.google.com/search-console) and submit
+   `https://caganaydinoglu.github.io/erf-studio/sitemap.xml`.
+2. Do the same in [Bing Webmaster Tools](https://www.bing.com/webmasters) for
+   Bing and Copilot.
+3. Validate the structured data with the
+   [Rich Results Test](https://search.google.com/test/rich-results).
+4. Links from the GitHub repo, LinkedIn and engineering forums help ranking;
+   there is no guarantee of a specific position or that an AI will cite the site.
 
 ---
 

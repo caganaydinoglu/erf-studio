@@ -7,6 +7,7 @@ import EnergyFlow from './components/EnergyFlow';
 import BrandMark from './components/BrandMark';
 import Verdict from './components/Verdict';
 import HeatPumpVisual from './components/HeatPumpVisual';
+import Faq from './components/Faq';
 import {
   CashFlowChart,
   MonthlyChart,
@@ -1610,6 +1611,8 @@ export default function App() {
             <p className="px-1 text-[11.5px] leading-relaxed text-muted">{REPORT_DISCLAIMER}</p>
           </div>
         </section>
+
+        <Faq />
       </main>
 
       <footer className="border-t border-line">

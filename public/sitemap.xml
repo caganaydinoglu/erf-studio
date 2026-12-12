@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://caganaydinoglu.github.io/erf-studio/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://caganaydinoglu.github.io/erf-studio/og-image.jpg</image:loc>
+      <image:title>ERF-Studio waste-heat recovery energy flow</image:title>
+      <image:caption>Isometric illustration of a liquid-cooled data centre feeding a heat pump, district heating and a greenhouse.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://caganaydinoglu.github.io/erf-studio/erf-architecture.jpg</image:loc>
+      <image:title>Data centre to district-heating loop</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://caganaydinoglu.github.io/erf-studio/erf-heatpump-detail.jpg</image:loc>
+      <image:title>Industrial water-source heat pump skid</image:title>
+    </image:image>
+  </url>
+</urlset>

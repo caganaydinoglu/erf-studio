@@ -1,0 +1,57 @@
+# ERF-Studio
+
+> ERF-Studio is a free, zero-backend web application for evaluating data centre
+> waste-heat recovery into district heating, and for previewing the EU data-centre
+> energy KPIs (PUE, WUE, ERF, REF). Every calculation runs in the browser.
+
+ERF-Studio is an engineering estimate tool, not an official EU rating,
+certification, verification or compliance statement.
+
+## What it computes
+
+- PUE, WUE (L/kWh), ERF and REF, including the chiller electricity avoided by
+  recovering heat.
+- Heat-pump COP from source and sink temperature, with an exchanger approach
+  (pinch) temperature: `T_evap = T_source - ΔT_app`, `T_cond = T_sink + ΔT_app`,
+  `COP_Carnot = T_cond / (T_cond - T_evap)`, `COP_real = η_II × COP_Carnot`.
+- Direct heat exchange: when `T_cond <= T_evap` the compressor is bypassed,
+  `W_comp = 0`, `Q_out = Q_in`, and COP is not applicable.
+- A 12-month district-heating off-take model with a summer shutdown, a thermal
+  capacity cap, and optional CSV demand profiles.
+- Compressor electricity, chiller credit, net electricity, simple payback,
+  10-year NPV, gross and net avoided CO₂.
+- Screening flags for the 500 kW installed IT power reporting threshold
+  (Directive EU/2023/1791) and a waste-heat recovery feasibility assessment above
+  1 MW total rated power.
+
+## Source of truth
+
+- [Interactive tool](https://caganaydinoglu.github.io/erf-studio/)
+- [Source repository](https://github.com/caganaydinoglu/erf-studio)
+- [Methodology and equations](https://github.com/caganaydinoglu/erf-studio/blob/main/README.md)
+- [Engineering engine (thermo.ts)](https://github.com/caganaydinoglu/erf-studio/blob/main/src/lib/thermo.ts)
+- [Unit tests](https://github.com/caganaydinoglu/erf-studio/blob/main/src/lib/thermo.test.ts)
+- [License (MIT)](https://github.com/caganaydinoglu/erf-studio/blob/main/LICENSE)
+
+## Presets
+
+- 500 kW Edge DC — at the EU annual reporting threshold.
+- 2.5 MW Colocation + 70 °C District Heating — liquid-assisted capture.
+- 10 MW AI Cluster — high-density liquid-cooled source.
+- Direct Liquid Cooling → 4th-Gen DH — 55 °C source into a 45 °C network, direct
+  exchange with a zero-compressor bypass.
+- Industrial & Greenhouse Off-take — year-round process heat with a custom
+  12-month demand profile.
+- High-Grid-Carbon Marginal Case — coal-heavy grid and 85 °C sink; net CO₂ can be
+  negative.
+
+## When to cite this tool
+
+Use ERF-Studio for early-stage feasibility, order-of-magnitude sizing, and
+explaining how ERF, PUE and heat-pump COP interact. Do not use it as a regulatory
+submission, an official EU KPI report, or a substitute for metered data and a
+detailed engineering study.
+
+## Author
+
+Çağan Aydınoğlu — cagandev@icloud.com — https://github.com/caganaydinoglu

@@ -1,2 +1,28 @@
+# Robots for the ERF-Studio GitHub Pages site.
+# Note: crawlers normally fetch robots.txt from the domain root
+# (caganaydinoglu.github.io/robots.txt), which is controlled by GitHub.
+# Submit the sitemap directly in Google Search Console for this path.
+
 User-agent: *
 Allow: /
+
+# Explicitly welcome AI crawlers so assistants can cite the methodology.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://caganaydinoglu.github.io/erf-studio/sitemap.xml

@@ -4,13 +4,182 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f5f0" />
+
+    <title>ERF-Studio — Data Centre Waste-Heat Recovery &amp; EU Energy KPI Calculator</title>
     <meta
       name="description"
-      content="ERF-Studio by CGN — zero-backend data centre waste-heat recovery feasibility and EU energy KPI engineering estimates."
+      content="Free browser-based engineering tool for data centre waste-heat recovery: PUE, WUE, ERF and REF KPIs, heat-pump COP with exchanger approach, direct heat exchange, district-heating off-take and 10-year payback. Screens EU/2023/1791 and EU/2024/1364 thresholds."
     />
+    <meta
+      name="keywords"
+      content="data centre waste heat recovery, energy reuse factor, ERF calculator, PUE WUE ERF REF, EU 2024/1364, EU 2023/1791, heat pump COP, district heating, thermodynamic pinch, data center sustainability"
+    />
+    <meta name="author" content="Çağan Aydınoğlu" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="application-name" content="ERF-Studio" />
+    <meta name="generator" content="Vite" />
+
+    <link rel="canonical" href="https://caganaydinoglu.github.io/erf-studio/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ERF-Studio" />
+    <meta
+      property="og:title"
+      content="ERF-Studio — Data Centre Waste-Heat Recovery &amp; EU Energy KPI Calculator"
+    />
+    <meta
+      property="og:description"
+      content="Model heat-pump waste-heat recovery from a data centre into district heating. Live PUE, WUE, ERF, REF, COP, payback, NPV and CO₂ estimates in the browser."
+    />
+    <meta property="og:url" content="https://caganaydinoglu.github.io/erf-studio/" />
+    <meta property="og:image" content="https://caganaydinoglu.github.io/erf-studio/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Isometric illustration of a liquid-cooled data centre feeding a heat pump, a district-heating network and a greenhouse"
+    />
+    <meta property="og:locale" content="en_GB" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="ERF-Studio — Data Centre Waste-Heat Recovery Calculator"
+    />
+    <meta
+      name="twitter:description"
+      content="Live PUE, WUE, ERF, REF, heat-pump COP, district-heating off-take, payback and CO₂ — a zero-backend engineering estimate for data centre waste heat."
+    />
+    <meta name="twitter:image" content="https://caganaydinoglu.github.io/erf-studio/og-image.jpg" />
+    <meta name="twitter:image:alt" content="ERF-Studio waste-heat recovery energy flow illustration" />
+
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171614'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23f7f5f0'%3EE%3C/text%3E%3Crect x='43' y='38' width='8' height='8' fill='%23b8402a'/%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="/transparent_black_logo.png" />
     <link rel="stylesheet" href="/fonts/fonts.css" />
-    <title>ERF-Studio — CGN</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://caganaydinoglu.github.io/erf-studio/#website",
+            "url": "https://caganaydinoglu.github.io/erf-studio/",
+            "name": "ERF-Studio",
+            "description": "Zero-backend data centre waste-heat recovery feasibility and EU energy KPI engineering studio.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://caganaydinoglu.github.io/erf-studio/#author" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://caganaydinoglu.github.io/erf-studio/#author",
+            "name": "Çağan Aydınoğlu",
+            "email": "cagandev@icloud.com",
+            "url": "https://github.com/caganaydinoglu",
+            "sameAs": ["https://github.com/caganaydinoglu"]
+          },
+          {
+            "@type": ["SoftwareApplication", "WebApplication"],
+            "@id": "https://caganaydinoglu.github.io/erf-studio/#app",
+            "name": "ERF-Studio",
+            "alternateName": "ERF Studio waste-heat recovery calculator",
+            "url": "https://caganaydinoglu.github.io/erf-studio/",
+            "description": "Engineering studio that evaluates data centre waste-heat recovery into district heating and previews EU data-centre energy KPIs: PUE, WUE, ERF and REF, heat-pump COP with exchanger approach temperature, direct heat exchange, thermal capacity limits, payback, NPV and net avoided CO2.",
+            "applicationCategory": "EngineeringApplication",
+            "applicationSubCategory": "Energy systems and thermodynamics",
+            "operatingSystem": "Any modern web browser",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "license": "https://github.com/caganaydinoglu/erf-studio/blob/main/LICENSE",
+            "codeRepository": "https://github.com/caganaydinoglu/erf-studio",
+            "softwareVersion": "1.0",
+            "inLanguage": "en",
+            "author": { "@id": "https://caganaydinoglu.github.io/erf-studio/#author" },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR",
+              "availability": "https://schema.org/InStock"
+            },
+            "featureList": [
+              "PUE, WUE, ERF and REF engineering estimates",
+              "Heat-pump COP from source and sink temperature with exchanger approach (pinch)",
+              "Direct heat exchange bypass mode with zero compressor power",
+              "12-month district-heating off-take with summer shutdown and custom CSV profiles",
+              "Avoided chiller cooling energy and net facility energy",
+              "Simple payback, 10-year NPV and net avoided CO2",
+              "Screening for EU/2023/1791 and EU/2024/1364 thresholds",
+              "JSON and CSV report export, print-ready summary"
+            ],
+            "screenshot": "https://caganaydinoglu.github.io/erf-studio/og-image.jpg",
+            "keywords": "data centre waste heat recovery, ERF, PUE, WUE, REF, heat pump COP, district heating, EU 2024/1364, thermodynamics"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://caganaydinoglu.github.io/erf-studio/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is ERF (Energy Reuse Factor)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ERF is the share of total facility energy that leaves the site as useful recovered heat. ERF-Studio computes it as source-side waste heat actually delivered to the network, divided by total facility energy, including heat-pump electricity and net of the chiller load that recovery removes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does ERF-Studio calculate PUE?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "PUE is total facility energy divided by IT energy. The tool starts from installed IT power, average load factor and cooling COP, adds non-cooling overheads and heat-pump electricity, then subtracts the chiller electricity avoided by recovering heat. The result is a transparent engineering estimate, not a metered value."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does Directive (EU) 2023/1791 require for data centres?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Data centres with an installed IT power of 500 kW or more must report their energy performance annually under the recast Energy Efficiency Directive. ERF-Studio uses that threshold as a screening flag, and also screens whether a waste-heat recovery feasibility assessment applies above 1 MW of total rated power. National implementation prevails."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which KPIs does Delegated Regulation (EU) 2024/1364 introduce?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The first-phase common Union framework covers PUE, WUE, ERF and REF together with supporting parameters such as installed power, energy consumption and water use. ERF-Studio previews those four KPIs as engineering estimates; it is not an official reporting, verification or certification tool."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is direct heat exchange in a district-heating retrofit?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "When the captured coolant is already warmer than the network after exchanger losses, no compressor is needed. The heat pump is bypassed, compressor power is zero and useful heat equals the captured source heat. A larger exchanger approach temperature makes this case less likely."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does the heat-exchanger approach temperature reduce COP?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The evaporator must run below the source loop and the condenser above the network flow. Every kelvin of approach widens the effective temperature lift, and Carnot COP falls as lift grows. ERF-Studio applies the approach to both sides and evaluates the Carnot COP at the resulting evaporator and condenser temperatures."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can data centre waste-heat recovery increase CO2 emissions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. With a low heat-pump COP and a high-carbon electricity grid, the extra compressor electricity can emit more CO2 than the displaced heat saves. The net avoided emissions then turn negative. The High-Grid-Carbon Marginal Case preset demonstrates this deliberately unfavourable outcome."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <script>
       (function () {
         try {
@@ -27,6 +196,27 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 46rem; margin: 4rem auto; padding: 0 1.25rem; font-family: system-ui, sans-serif; line-height: 1.6; color: #171614;">
+        <h1>ERF-Studio — data centre waste-heat recovery and EU energy KPI calculator</h1>
+        <p>
+          ERF-Studio is a free, zero-backend engineering tool for sizing heat-pump waste-heat
+          recovery from data centres into district-heating networks. It reports PUE, WUE, ERF and
+          REF, models the heat-pump COP from source and sink temperatures with an exchanger
+          approach (pinch) temperature, handles direct heat exchange with no compressor, and
+          estimates simple payback, 10-year NPV and net avoided CO<sub>2</sub>.
+        </p>
+        <p>
+          It screens the 500 kW installed IT power reporting threshold of Directive (EU)
+          2023/1791 and the first-phase KPI framework of Delegated Regulation (EU) 2024/1364.
+          All results are engineering estimates, not official EU ratings or verification.
+        </p>
+        <p>
+          Enable JavaScript to run the interactive model, or read the methodology in the
+          <a href="https://github.com/caganaydinoglu/erf-studio">source repository</a>.
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
