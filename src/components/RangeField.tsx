@@ -85,7 +85,7 @@ export default function RangeField({
               commit(draft);
               setDraft(String(roundedValue));
             }}
-            className="mono w-[86px] rounded-md border border-line bg-surface px-2 py-1 text-right text-[12px] text-ink outline-none transition-colors focus:border-accent"
+            className="num w-[86px] rounded-md border border-line bg-surface px-2 py-1 text-right text-[12px] text-ink outline-none transition-colors focus:border-accent"
           />
           <span className="w-14 shrink-0 whitespace-nowrap text-[11.5px] text-muted">{unit}</span>
         </div>
@@ -102,7 +102,7 @@ export default function RangeField({
         onChange={(event) => onChange(Number(event.target.value))}
       />
       <div className="mt-1 flex items-start justify-between gap-3">
-        <span className="mono text-[11px] text-muted">{formatValue ? display : `${min} – ${max}`}</span>
+        <span className="num text-[11px] text-muted">{formatValue ? display : `${min} – ${max}`}</span>
         {hint ? <span className="text-right text-[11px] leading-tight text-muted">{hint}</span> : null}
       </div>
     </div>

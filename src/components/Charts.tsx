@@ -115,7 +115,7 @@ function ChartTooltip({
             <span className="text-[12px]" style={{ color: palette.muted }}>
               {entry.name}
             </span>
-            <span className="mono ml-auto text-[12px] font-medium">
+            <span className="num ml-auto text-[12px] font-medium">
               {typeof entry.value === 'number'
                 ? `${compact(entry.value)} ${unit}`
                 : String(entry.value ?? '')}

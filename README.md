@@ -29,7 +29,7 @@ uploaded, logged or sent to a server.
 | UI | React 18 + TypeScript (strict) |
 | Build | Vite 5 |
 | Styling | Tailwind CSS 3, CSS-variable light/dark theme + print stylesheet |
-| Typography | IBM Plex Sans + IBM Plex Mono (self-hosted) |
+| Typography | IBM Plex Sans (UI) + B612 (numbers), self-hosted |
 | Charts | Recharts 2 |
 | Tests | Vitest |
 | Backend | **None** — static bundle, browser-only |
@@ -498,7 +498,7 @@ erf-studio/
 │   ├── example-monthly-profile.csv
 │   ├── transparent_black_logo.png # CA monogram for light theme
 │   ├── transparent_white_logo.png # CA monogram for dark theme
-│   └── fonts/                     # IBM Plex Sans + IBM Plex Mono (self-hosted)
+│   └── fonts/                     # IBM Plex Sans + B612 (self-hosted)
 ├── src/
 │   ├── components/
 │   │   ├── BrandMark.tsx          # theme-swapped CA monogram
@@ -530,8 +530,11 @@ erf-studio/
 ## Design notes
 
 - **Typography.** Self-hosted (no network fetch) `IBM Plex Sans` for all UI text
-  and `IBM Plex Mono` for numbers, equations and codes — a single, coherent
-  IBM Plex family. Body copy is 12–14 px; labels do not go below 11 px.
+  and `B612` for numbers, equations and codes. B612 was drawn by Airbus for
+  cockpit displays: its digits share a single advance width, so live values
+  never jitter, and the flat, instrument-like shapes stay readable at 11–12 px.
+  It is deliberately not the usual Inter/Roboto/Plex-Mono numeric default.
+  Body copy is 12–14 px; labels do not go below 11 px.
 - **Executive verdict.** `Verdict.tsx` summarises payback, net annual cash flow
   and net CO₂ in one or two sentences, and switches to a warning tone with an
   explicit reason when any of them is unfavourable.

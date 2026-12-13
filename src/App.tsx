@@ -155,7 +155,7 @@ function Stat({
   return (
     <div className="rounded-xl border border-line bg-raised/60 px-3 py-2.5">
       <p className="text-[11.5px] text-muted">{label}</p>
-      <p className={`mono mt-1 text-[15px] font-medium leading-tight ${color}`}>{value}</p>
+      <p className={`num mt-1 text-[15px] font-medium leading-tight ${color}`}>{value}</p>
       {sub ? <p className="mt-1 text-[11px] leading-tight text-muted">{sub}</p> : null}
     </div>
   );
@@ -205,7 +205,7 @@ function MethodologyBlock({
 }
 
 function Equation({ children }: { children: ReactNode }) {
-  return <p className="mono text-[12px] leading-relaxed text-ink/90">{children}</p>;
+  return <p className="num text-[12px] leading-relaxed text-ink/90">{children}</p>;
 }
 
 export default function App() {
@@ -550,7 +550,7 @@ export default function App() {
                     )}
                   </div>
                   <p className="mt-1.5 text-[12px] leading-snug text-muted">{preset.description}</p>
-                  <p className="mono mt-3 text-[11.5px] text-muted">
+                  <p className="num mt-3 text-[11.5px] text-muted">
                     {fmtInt.format(preset.input.facility.installedItPowerKw)} kW IT ·{' '}
                     {preset.input.heatPump.sourceTempC}→{preset.input.heatPump.sinkTempC} °C
                   </p>
@@ -830,7 +830,7 @@ export default function App() {
                     <div className="rounded-xl border border-dashed border-line bg-surface p-3">
                       <p className="text-[11.5px] leading-snug text-muted">
                         Upload{' '}
-                        <span className="mono text-[11.5px] text-ink">
+                        <span className="num text-[11.5px] text-ink">
                           month,supply_kw,demand_kw
                         </span>{' '}
                         with exactly 12 rows. Header optional; semicolons and tabs work too.
@@ -1133,7 +1133,7 @@ export default function App() {
                             condenser temperatures. Real hardware always delivers less.
                           </InfoTip>
                         </div>
-                        <p className="mono mt-1 text-[19px] font-medium leading-none text-ink">
+                        <p className="num mt-1 text-[19px] font-medium leading-none text-ink">
                           {carnotCopLabel}
                         </p>
                       </div>
@@ -1145,7 +1145,7 @@ export default function App() {
                             effective temperature lift, so a larger pinch lowers the COP.
                           </InfoTip>
                         </div>
-                        <p className="mono mt-1 text-[19px] font-medium leading-none text-accent">
+                        <p className="num mt-1 text-[19px] font-medium leading-none text-accent">
                           {realCopLabel}
                         </p>
                       </div>
@@ -1158,13 +1158,13 @@ export default function App() {
                             network flow.
                           </InfoTip>
                         </div>
-                        <p className="mono mt-1 text-[15px] font-medium leading-none text-ink">
+                        <p className="num mt-1 text-[15px] font-medium leading-none text-ink">
                           {evapTempC === null ? '—' : `${fmt1.format(evapTempC)} → ${fmt1.format(condTempC ?? 0)} °C`}
                         </p>
                       </div>
                       <div className="rounded-xl border border-line bg-raised/60 p-3">
                         <p className="text-[11.5px] text-muted">Second-law eff.</p>
-                        <p className="mono mt-1 text-[19px] font-medium leading-none text-ink">
+                        <p className="num mt-1 text-[19px] font-medium leading-none text-ink">
                           {fmtInt.format(input.heatPump.secondLawEfficiency * 100)}%
                         </p>
                       </div>
@@ -1198,7 +1198,7 @@ export default function App() {
                     <div className="mt-4">
                       <div className="mb-2 flex items-center justify-between text-[11.5px] text-muted">
                         <span>Delivered heat composition</span>
-                        <span className="mono text-ink">
+                        <span className="num text-ink">
                           {fmt1.format(result.firstLaw.deliveredHeatKwh / 1_000)} MWh
                         </span>
                       </div>
@@ -1221,19 +1221,19 @@ export default function App() {
                     <dl className="mt-4 space-y-2 border-t border-line pt-3 text-[12px]">
                       <div className="flex justify-between gap-3">
                         <dt className="text-muted">Source heat used</dt>
-                        <dd className="mono text-ink">
+                        <dd className="num text-ink">
                           {fmt1.format(result.firstLaw.sourceHeatKwh / 1_000)} MWh
                         </dd>
                       </div>
                       <div className="flex justify-between gap-3">
                         <dt className="text-muted">Compressor electricity</dt>
-                        <dd className="mono text-ink">
+                        <dd className="num text-ink">
                           {fmt1.format(result.firstLaw.compressorKwh / 1_000)} MWh
                         </dd>
                       </div>
                       <div className="flex justify-between gap-3">
                         <dt className="text-muted">Heat delivered</dt>
-                        <dd className="mono text-ink">
+                        <dd className="num text-ink">
                           {fmt1.format(result.firstLaw.deliveredHeatKwh / 1_000)} MWh
                         </dd>
                       </div>
@@ -1246,7 +1246,7 @@ export default function App() {
                             factor.
                           </InfoTip>
                         </dt>
-                        <dd className="mono text-positive">
+                        <dd className="num text-positive">
                           {result.firstLaw.residualKwh.toExponential(1)} kWh
                         </dd>
                       </div>
@@ -1255,19 +1255,19 @@ export default function App() {
                     <div className="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-3">
                       <div>
                         <p className="text-[11px] text-muted">Capture</p>
-                        <p className="mono mt-0.5 text-[12px] text-ink">
+                        <p className="num mt-0.5 text-[12px] text-ink">
                           {fmt1.format(result.offTake.sourceCaptureRate * 100)}%
                         </p>
                       </div>
                       <div>
                         <p className="text-[11px] text-muted">Demand met</p>
-                        <p className="mono mt-0.5 text-[12px] text-ink">
+                        <p className="num mt-0.5 text-[12px] text-ink">
                           {fmt1.format(result.offTake.demandSatisfactionRate * 100)}%
                         </p>
                       </div>
                       <div>
                         <p className="text-[11px] text-muted">Summer curtailed</p>
-                        <p className="mono mt-0.5 text-[12px] text-warning">
+                        <p className="num mt-0.5 text-[12px] text-warning">
                           {fmt1.format(result.offTake.summerCurtailmentKwh / 1_000)} MWh
                         </p>
                       </div>
@@ -1293,7 +1293,7 @@ export default function App() {
                     </div>
                     <div className="text-right">
                       <p className="text-[11.5px] text-muted">Seasonal ERF</p>
-                      <p className="mono mt-1 text-[14px] font-medium text-accent">
+                      <p className="num mt-1 text-[14px] font-medium text-accent">
                         {fmt1.format(result.kpis.erf * 100)}%{' '}
                         <span className="font-sans text-[11.5px] font-normal text-muted">
                           vs {fmt1.format(result.kpis.erfPotential * 100)}% potential
@@ -1344,7 +1344,7 @@ export default function App() {
                             It ignores financing and price escalation, so treat it as a first filter.
                           </InfoTip>
                         </div>
-                        <p className="mono mt-1.5 text-[26px] font-semibold leading-none text-accent">
+                        <p className="num mt-1.5 text-[26px] font-semibold leading-none text-accent">
                           {payback(result.economics.simplePaybackYears)}
                         </p>
                         <p className="mt-1.5 text-[11px] text-muted">
@@ -1361,7 +1361,7 @@ export default function App() {
                           </InfoTip>
                         </div>
                         <p
-                          className={`mono mt-1.5 text-[23px] font-semibold leading-none ${
+                          className={`num mt-1.5 text-[23px] font-semibold leading-none ${
                             result.economics.npv10Eur >= 0 ? 'text-positive' : 'text-accent'
                           }`}
                         >
@@ -1422,7 +1422,7 @@ export default function App() {
                       <span>
                         Net avoided CO₂:{' '}
                         <span
-                          className={`mono ${
+                          className={`num ${
                             result.economics.netAvoidedCo2TonnesPerYear >= 0
                               ? 'text-positive'
                               : 'text-accent'
@@ -1436,7 +1436,7 @@ export default function App() {
                       </span>
                       <span>
                         CAPEX intensity:{' '}
-                        <span className="mono text-ink">
+                        <span className="num text-ink">
                           {result.economics.capexIntensityEurPerKw === null
                             ? 'n/a'
                             : `${fmtEuro.format(

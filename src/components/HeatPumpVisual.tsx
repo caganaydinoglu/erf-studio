@@ -33,7 +33,7 @@ export default function HeatPumpVisual({
           <figcaption className="font-medium text-[#eceae4]">
             {isDirect ? 'Direct heat-exchanger bypass loop' : 'Thermodynamic heat-pump cycle'}
           </figcaption>
-          <span className="mono">
+          <span className="num">
             ΔT_app {nf1.format(approachTempK)} K · η_II{' '}
             {Math.round(secondLawEfficiency * 100)}%
           </span>

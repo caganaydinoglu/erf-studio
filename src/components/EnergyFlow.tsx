@@ -64,7 +64,7 @@ function Node({
       ) : null}
       <p className="text-[11px] font-medium text-muted">Stage {step} of 4</p>
       <p className="mt-1 text-[11.5px] font-medium text-muted">{title}</p>
-      <p className="mono mt-1.5 text-[17px] font-semibold leading-none text-ink">{value}</p>
+      <p className="num mt-1.5 text-[17px] font-semibold leading-none text-ink">{value}</p>
       <p className="mt-1.5 text-[11.5px] leading-snug text-muted">{detail}</p>
       {meter !== undefined ? (
         <>
@@ -378,7 +378,7 @@ export default function EnergyFlow({ result }: EnergyFlowProps) {
               : `+${mwh(compressorKwh)} compressor electricity`
           }
         >
-          <p className="mono mt-1 text-[11px] text-muted">
+          <p className="num mt-1 text-[11px] text-muted">
             {evapC} → {condC} °C evap/cond
           </p>
         </Node>

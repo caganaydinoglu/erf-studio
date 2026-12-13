@@ -53,7 +53,7 @@ export default function KpiCard({
       </div>
 
       <div className="mt-4 flex items-baseline gap-1.5">
-        <span className="mono text-[30px] font-semibold leading-none tracking-[-0.02em] text-ink">
+        <span className="num text-[30px] font-semibold leading-none tracking-[-0.02em] text-ink">
           {value}
         </span>
         <span className="text-[12px] font-medium text-muted">{unit}</span>

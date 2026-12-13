@@ -184,9 +184,15 @@ svg {
     color: var(--text-muted);
   }
 
-  .mono {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    font-variant-numeric: tabular-nums;
+  /* Numeric voice: B612, the Airbus cockpit typeface. Its digits share one
+   * advance width (tabular by design), so live values do not jitter, while the
+   * punctuation stays proportional instead of drifting in a monospace cell.
+   * Flat, instrument-like shapes keep 11–12 px table figures legible. */
+  .num {
+    font-family: 'B612', 'IBM Plex Sans', ui-sans-serif, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum' 1, 'lnum' 1;
+    letter-spacing: -0.01em;
   }
 
   .tabular {
@@ -258,7 +264,7 @@ input[type='range'].erf-range::-moz-range-thumb {
 }
 
 .recharts-cartesian-axis-tick-value {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: 'B612', 'IBM Plex Sans', sans-serif;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   fill: var(--chart-axis);

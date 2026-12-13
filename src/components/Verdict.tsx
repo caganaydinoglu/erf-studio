@@ -92,12 +92,12 @@ export default function Verdict({ result, input, scenarioName }: VerdictProps) {
       <div className="mt-3 grid grid-cols-3 gap-2.5 border-t border-line pt-3">
         <div>
           <p className="text-[11px] text-muted">Payback</p>
-          <p className="mono mt-0.5 text-[13px] font-medium text-ink">{paybackLabel}</p>
+          <p className="num mt-0.5 text-[13px] font-medium text-ink">{paybackLabel}</p>
         </div>
         <div>
           <p className="text-[11px] text-muted">Net cash flow</p>
           <p
-            className={`mono mt-0.5 text-[13px] font-medium ${
+            className={`num mt-0.5 text-[13px] font-medium ${
               cash >= 0 ? 'text-ink' : 'text-accent'
             }`}
           >
@@ -107,7 +107,7 @@ export default function Verdict({ result, input, scenarioName }: VerdictProps) {
         <div>
           <p className="text-[11px] text-muted">Net CO₂</p>
           <p
-            className={`mono mt-0.5 text-[13px] font-medium ${
+            className={`num mt-0.5 text-[13px] font-medium ${
               netCo2 >= 0 ? 'text-positive' : 'text-accent'
             }`}
           >
